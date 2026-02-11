@@ -1,0 +1,21 @@
+name: PTLlmsr-DeepSeekV3.2
+class_name: PTLLMSRSearcher
+
+# API Configuration
+api_type: "openai"
+api_model: "DeepSeek-V3.2"
+api_url: ""
+# Sampling Configuration
+global_max_sample_num: 1000
+samples_per_prompt: 8
+
+# PT-Specific Parameters
+num_islands: 1                    # Single island with PT pools inside (recommended for PT mode)
+population_size: 1000             # Max programs per pool
+pool_temperatures:                # Inverse temperatures (beta) - higher = colder/more exploitation
+  - 0.8                         # Cold pool (exploitation)
+  - 0.01                           # Hot pool (exploration)
+migration_size: 10                # Number of swap attempts per migration
+migration_interval: 5
+swap_rate_window_size: 10            # Perform migration every N programs registered
+

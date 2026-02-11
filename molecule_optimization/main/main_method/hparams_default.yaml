@@ -1,0 +1,6 @@
+population_size: 120
+initial_population_size: 120
+offspring_size: 70
+mutation_rate: 0.067
+importance_reweight: 0.0
+selection_temp: 1.2

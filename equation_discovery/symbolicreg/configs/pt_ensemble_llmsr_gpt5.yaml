@@ -1,0 +1,19 @@
+name: EnsembleLlmsr-GPT5
+class_name: EnsembleLLMSRSearcher
+
+# API Configuration
+api_type: "openai"
+api_model: "gpt-5-chat-latest"
+api_url: "https://api.openai.com/v1/"
+
+# Sampling Configuration
+global_max_sample_num: 1000
+samples_per_prompt: 8
+
+# Ensemble-Specific Parameters (no migration/swapping between pools)
+num_islands: 1                    # Single island with independent pools inside
+population_size: 1000             # Max programs per pool
+pool_temperatures:                # Inverse temperatures (beta) - higher = colder/more exploitation
+  - 1.0                           # Cold pool (exploitation)
+  - 1.0                          # Hot pool (exploration)
+# NOTE: No migration_size or migration_interval - pools are completely independent

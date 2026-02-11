@@ -1,0 +1,17 @@
+name: TemperingLlmsr-GPT5
+class_name: TemperingLLMSRSearcher
+
+# API Configuration
+api_type: "openai"
+api_model: "gpt-5-chat-latest"
+api_url: "https://api.openai.com/v1/"
+
+# Sampling Configuration
+global_max_sample_num: 1000
+samples_per_prompt: 8
+
+# Tempering-Specific Parameters (single pool at high temperature)
+num_islands: 1                    # Single island with one pool inside
+population_size: 1000             # Max programs in the single pool
+pool_temperature: 0.5             # High temperature for exploration-focused sampling
+# NOTE: Only ONE pool, no migration - this is a baseline for comparison with PT
